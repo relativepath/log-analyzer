@@ -1,0 +1,64 @@
+2025-12-14 08:00:01 INFO  [AppServer] Application server started on port 8080
+2025-12-14 08:00:01 INFO  [AppServer] Environment: production
+2025-12-14 08:00:02 INFO  [DBPool] Connection pool initialized — max_size=20
+2025-12-14 08:00:03 INFO  [HealthCheck] System health check passed (cpu=12%, mem=45%)
+2025-12-14 08:00:15 INFO  [AuthService] User login successful — user_id=1042, ip=192.168.1.105
+2025-12-14 08:00:22 INFO  [APIRouter] GET /api/v1/users — 200 OK (43ms) ip=192.168.1.105
+2025-12-14 08:00:35 INFO  [AuthService] User login successful — user_id=2081, ip=10.0.0.34
+2025-12-14 08:00:41 WARNING [RateLimiter] Rate limit approaching for ip=203.0.113.42 (48/50 requests)
+2025-12-14 08:00:58 INFO  [APIRouter] POST /api/v1/orders — 201 Created (112ms) ip=10.0.0.34
+2025-12-14 08:01:03 INFO  [Scheduler] Scheduled task 'cleanup_sessions' started
+2025-12-14 08:01:10 ERROR [DBPool] Connection timeout after 5000ms — host=db-primary.internal, retrying...
+2025-12-14 08:01:11 ERROR [DBPool] Connection timeout after 5000ms — host=db-primary.internal, retrying...
+2025-12-14 08:01:12 ERROR [DBPool] Connection timeout after 5000ms — host=db-primary.internal, failover to replica
+2025-12-14 08:01:12 WARNING [DBPool] Failover activated — now using db-replica-01.internal
+2025-12-14 08:01:13 INFO  [DBPool] Connection established to db-replica-01.internal
+2025-12-14 08:01:20 INFO  [APIRouter] GET /api/v1/dashboard — 200 OK (89ms) ip=192.168.1.105
+2025-12-14 08:01:45 INFO  [HealthCheck] System health check passed (cpu=34%, mem=52%)
+2025-12-14 08:02:01 ERROR [AuthService] Authentication failed — invalid credentials, user=admin, ip=203.0.113.42
+2025-12-14 08:02:03 ERROR [AuthService] Authentication failed — invalid credentials, user=admin, ip=203.0.113.42
+2025-12-14 08:02:04 ERROR [AuthService] Authentication failed — invalid credentials, user=admin, ip=203.0.113.42
+2025-12-14 08:02:05 ERROR [AuthService] Authentication failed — invalid credentials, user=admin, ip=203.0.113.42
+2025-12-14 08:02:06 ERROR [AuthService] Authentication failed — invalid credentials, user=admin, ip=203.0.113.42
+2025-12-14 08:02:06 WARNING [SecurityMonitor] Brute-force attempt detected from ip=203.0.113.42 — account locked
+2025-12-14 08:02:07 CRITICAL [SecurityMonitor] IP 203.0.113.42 added to blocklist — 5 failed attempts in 6 seconds
+2025-12-14 08:02:30 INFO  [APIRouter] GET /api/v1/reports/monthly — 200 OK (234ms) ip=10.0.0.34
+2025-12-14 08:02:45 INFO  [CacheService] Cache hit ratio: 87.3% (last 5 min)
+2025-12-14 08:03:00 INFO  [Scheduler] Task 'cleanup_sessions' completed — removed 142 expired sessions
+2025-12-14 08:03:15 WARNING [DiskMonitor] Disk usage on /var/log at 82% — threshold 85%
+2025-12-14 08:03:30 INFO  [AuthService] User login successful — user_id=3055, ip=172.16.0.12
+2025-12-14 08:03:45 INFO  [APIRouter] PUT /api/v1/users/3055 — 200 OK (67ms) ip=172.16.0.12
+2025-12-14 08:04:00 INFO  [HealthCheck] System health check passed (cpu=28%, mem=54%)
+2025-12-14 08:04:15 ERROR [EmailService] SMTP connection failed — host=mail.internal:587, error=connection_refused
+2025-12-14 08:04:16 ERROR [EmailService] Failed to send notification email — order_id=78432, retrying in 30s
+2025-12-14 08:04:30 INFO  [APIRouter] GET /api/v1/inventory — 200 OK (156ms) ip=192.168.1.105
+2025-12-14 08:04:45 ERROR [EmailService] SMTP connection failed — host=mail.internal:587, error=connection_refused
+2025-12-14 08:04:46 ERROR [EmailService] Failed to send notification email — order_id=78432, max retries exceeded
+2025-12-14 08:04:46 WARNING [EmailService] Email queue backlog: 23 messages pending delivery
+2025-12-14 08:05:00 INFO  [HealthCheck] System health check passed (cpu=19%, mem=51%)
+2025-12-14 08:05:15 INFO  [APIRouter] POST /api/v1/tickets — 201 Created (93ms) ip=172.16.0.12
+2025-12-14 08:05:30 INFO  [AuthService] User login successful — user_id=4102, ip=192.168.1.200
+2025-12-14 08:05:45 INFO  [APIRouter] GET /api/v1/tickets?status=open — 200 OK (78ms) ip=192.168.1.200
+2025-12-14 08:06:00 DEBUG [GarbageCollector] GC cycle completed — freed 128MB, duration=45ms
+2025-12-14 08:06:01 INFO  [HealthCheck] System health check passed (cpu=15%, mem=48%)
+2025-12-14 08:06:30 ERROR [FileStorage] Upload failed — path=/uploads/report_q4.pdf, error=disk_quota_exceeded
+2025-12-14 08:06:31 WARNING [DiskMonitor] Disk usage on /var/data at 91% — ABOVE threshold 85%
+2025-12-14 08:06:31 CRITICAL [DiskMonitor] Disk space critically low on /var/data — 91% used, 46GB remaining
+2025-12-14 08:06:45 INFO  [APIRouter] DELETE /api/v1/cache/stale — 200 OK (12ms) ip=10.0.0.34
+2025-12-14 08:07:00 INFO  [CacheService] Stale cache entries purged — freed 2.3GB
+2025-12-14 08:07:01 INFO  [DiskMonitor] Disk usage on /var/data decreased to 78% after cache purge
+2025-12-14 08:07:15 INFO  [AuthService] User logout — user_id=1042, session_duration=427s
+2025-12-14 08:07:30 INFO  [Scheduler] Scheduled task 'daily_backup' started
+2025-12-14 08:07:45 INFO  [APIRouter] GET /api/v1/system/status — 200 OK (5ms) ip=10.0.0.1
+2025-12-14 08:08:00 INFO  [HealthCheck] System health check passed (cpu=22%, mem=46%)
+2025-12-14 08:08:15 WARNING [SSLMonitor] TLS certificate for api.example.com expires in 14 days
+2025-12-14 08:08:30 INFO  [Scheduler] Task 'daily_backup' completed — backup_size=4.7GB, duration=60s
+2025-12-14 08:08:45 INFO  [APIRouter] POST /api/v1/users — 201 Created (88ms) ip=192.168.1.200
+2025-12-14 08:09:00 ERROR [APIRouter] GET /api/v1/reports/custom — 500 Internal Server Error (2ms) ip=172.16.0.12
+2025-12-14 08:09:00 ERROR [ReportEngine] NullPointerException at ReportEngine.java:142 — missing filter parameter
+2025-12-14 08:09:01 ERROR [ReportEngine] Stack trace: java.lang.NullPointerException at com.app.reports.ReportEngine.generate(ReportEngine.java:142)
+2025-12-14 08:09:15 INFO  [APIRouter] GET /api/v1/audit-log — 200 OK (190ms) ip=10.0.0.34
+2025-12-14 08:09:30 INFO  [AuthService] User login successful — user_id=5200, ip=192.168.1.55
+2025-12-14 08:09:45 INFO  [APIRouter] GET /api/v1/notifications — 200 OK (34ms) ip=192.168.1.55
+2025-12-14 08:10:00 INFO  [HealthCheck] System health check passed (cpu=18%, mem=47%)
+2025-12-14 08:10:01 INFO  [AppServer] Uptime: 10 minutes — 0 restarts, 247 requests served

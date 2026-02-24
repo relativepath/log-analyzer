@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log Analysis Report</title>
+<style>
+  :root { --bg:#0f1117; --card:#1c1f2e; --border:#2a2e45; --text:#e4e6f0; --muted:#8a8ea8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--text); padding:40px; }
+  .container { max-width:960px; margin:0 auto; }
+  h1 { font-size:1.6rem; margin-bottom:8px; }
+  h2 { font-size:1.1rem; margin:24px 0 12px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
+  .meta { color:var(--muted); font-size:0.85rem; margin-bottom:24px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; margin-bottom:20px; }
+  table { width:100%; border-collapse:collapse; }
+  th,td { text-align:left; padding:10px 14px; border-bottom:1px solid var(--border); font-size:0.85rem; }
+  th { color:var(--muted); text-transform:uppercase; font-size:0.75rem; letter-spacing:0.5px; }
+  .badge { padding:3px 10px; border-radius:10px; font-size:0.75rem; font-weight:600; }
+  .bar-bg { display:inline-block; width:120px; height:8px; background:rgba(255,255,255,0.06); border-radius:4px; margin-right:8px; vertical-align:middle; }
+  .bar-fill { height:100%; border-radius:4px; }
+  .summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; margin-bottom:24px; }
+  .summary-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px; text-align:center; }
+  .summary-item .value { font-size:1.8rem; font-weight:700; }
+  .summary-item .label { font-size:0.75rem; color:var(--muted); margin-top:4px; text-transform:uppercase; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>📋 Log Analysis Report</h1>
+  <p class="meta">Generated 2026-02-24 16:15:20 &nbsp;|&nbsp; C:\Users\Relat\.gemini\antigravity\scratch\log-analyzer\sample_logs\application.log &nbsp;|&nbsp; 6,378 bytes</p>
+  <p class='meta'>Time range: 2025-12-14 08:00:01 → 2025-12-14 08:10:01</p>
+
+  <div class="summary-grid">
+    <div class="summary-item"><div class="value">64</div><div class="label">Total Lines</div></div>
+    <div class="summary-item"><div class="value">18</div><div class="label">Errors + Critical</div></div>
+    <div class="summary-item"><div class="value">7</div><div class="label">Warnings</div></div>
+    <div class="summary-item"><div class="value">0</div><div class="label">Error Spikes</div></div>
+  </div>
+
+  <h2>Severity Distribution</h2>
+  <div class="card">
+    <table>
+        <tr>
+            <td><span class="badge" style="background:#dc2626;color:#fff">CRITICAL</span></td>
+            <td>2</td>
+            <td>
+                <div class="bar-bg"><div class="bar-fill" style="width:3.125%;background:#dc2626;color:#fff"></div></div>
+                3.1%
+            </td>
+        </tr>
+        <tr>
+            <td><span class="badge" style="background:#ef4444;color:#fff">ERROR</span></td>
+            <td>16</td>
+            <td>
+                <div class="bar-bg"><div class="bar-fill" style="width:25.0%;background:#ef4444;color:#fff"></div></div>
+                25.0%
+            </td>
+        </tr>
+        <tr>
+            <td><span class="badge" style="background:#f59e0b;color:#000">WARNING</span></td>
+            <td>7</td>
+            <td>
+                <div class="bar-bg"><div class="bar-fill" style="width:10.9375%;background:#f59e0b;color:#000"></div></div>
+                10.9%
+            </td>
+        </tr>
+        <tr>
+            <td><span class="badge" style="background:#3b82f6;color:#fff">INFO</span></td>
+            <td>38</td>
+            <td>
+                <div class="bar-bg"><div class="bar-fill" style="width:59.375%;background:#3b82f6;color:#fff"></div></div>
+                59.4%
+            </td>
+        </tr>
+        <tr>
+            <td><span class="badge" style="background:#6b7280;color:#fff">DEBUG</span></td>
+            <td>1</td>
+            <td>
+                <div class="bar-bg"><div class="bar-fill" style="width:1.5625%;background:#6b7280;color:#fff"></div></div>
+                1.6%
+            </td>
+        </tr></table>
+  </div>
+
+  <h2>Top Error Messages</h2><div class='card'><table><tr><th>Count</th><th>Message</th></tr><tr><td>5</td><td>[AuthService] Authentication failed — invalid credentials, user=admin, ip=&lt;N&gt;.&lt;N&gt;.&lt;N&gt;.&lt;N&gt;</td></tr>
+<tr><td>2</td><td>[DBPool] Connection timeout after 5000ms — host=db-primary.internal, retrying...</td></tr>
+<tr><td>2</td><td>[EmailService] SMTP connection failed — host=mail.internal:&lt;N&gt;, error=connection_refused</td></tr>
+<tr><td>1</td><td>[DBPool] Connection timeout after 5000ms — host=db-primary.internal, failover to replica</td></tr>
+<tr><td>1</td><td>attempts in &lt;N&gt; seconds</td></tr>
+<tr><td>1</td><td>[EmailService] Failed to send notification email — order_id=&lt;N&gt;, retrying in 30s</td></tr>
+<tr><td>1</td><td>[EmailService] Failed to send notification email — order_id=&lt;N&gt;, max retries exceeded</td></tr>
+<tr><td>1</td><td>[FileStorage] Upload failed — path=/uploads/report_q4.pdf, error=disk_quota_exceeded</td></tr>
+<tr><td>1</td><td>[DiskMonitor] Disk space critically low on /var/data — &lt;N&gt;% used, 46GB remaining</td></tr>
+<tr><td>1</td><td>[APIRouter] GET /api/v1/reports/custom — &lt;N&gt; Internal Server Error (2ms) ip=&lt;N&gt;.&lt;N&gt;.&lt;N&gt;.&lt;N&gt;</td></tr>
+</table></div>
+
+  
+
+  <h2>Top Source IPs</h2><div class='card'><table><tr><th>IP Address</th><th>Occurrences</th></tr><tr><td>203.0.113.42</td><td>8</td></tr>
+<tr><td>10.0.0.34</td><td>5</td></tr>
+<tr><td>192.168.1.105</td><td>4</td></tr>
+<tr><td>172.16.0.12</td><td>4</td></tr>
+<tr><td>192.168.1.200</td><td>3</td></tr>
+<tr><td>192.168.1.55</td><td>2</td></tr>
+<tr><td>10.0.0.1</td><td>1</td></tr>
+</table></div>
+</div>
+</body>
+</html>
